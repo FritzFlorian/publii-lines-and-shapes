@@ -1,0 +1,26 @@
+{{> head}}
+{{> header}}
+
+<main>
+    {{#each @config.custom.featuredItems}}
+        {{#if this.postId}}
+            {{#getPost this.postId}}
+                {{> intro-block description=../description color=../color shape=../shape}}
+            {{/getPost}}
+        {{else if this.pageId}}
+            {{#getPage this.pageId}}
+                {{> intro-block description=../description color=../color shape=../shape}}
+            {{/getPage}}
+        {{/if}}
+    {{/each}}
+    <div class="landing-page-block">
+        <section class="page-content">
+            <h2>{{@config.custom.textRecentPostsTitle}}</h2>
+            {{> posts-list}}
+        </section>
+
+        {{> footer}}
+    </div>
+</main>
+
+{{> foot}}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{@website.language}}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {{#if title}}
+        <title>{{title}}</title>
+    {{else}}
+        <title>{{@website.name}}</title>
+    {{/if}}
+
+    {{metaDescription}}
+    {{metaRobots}}
+    {{{publiiHead}}}
+    {{canonicalLink}}
+    {{socialMetaTags}}
+
+    {{#if @config.custom.faviconUpload}}
+        <link rel="shortcut icon" href="{{@config.custom.faviconUpload}}" type="{{@config.custom.faviconExtension}}">
+    {{/if}}
+
+    {{#if @pagination}}
+        {{#if @pagination.previousPage}}
+            <link rel="prev" href="{{@pagination.previousPageUrl}}">
+        {{/if}}
+        {{#if @pagination.nextPage}}
+            <link rel="next" href="{{@pagination.nextPageUrl}}">
+        {{/if}}
+    {{/if}}
+
+    <link rel="stylesheet" href="{{css "main.css"}}">
+    {{{@headCustomCode}}}
+</head>
+<body>
+{{{@bodyCustomCode}}}

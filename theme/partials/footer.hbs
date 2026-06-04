@@ -1,0 +1,12 @@
+<footer class="site-footer">
+    {{#if menus.footerMenu}}
+        {{> menu menus.footerMenu}}
+    {{/if}}
+    <p>&copy; {{@website.name}}, created using <a href="https://getpublii.com/">Publii</a></p>
+
+    {{{@footerCustomCode}}}
+    {{{publiiFooter}}}
+</footer>
+
+
+

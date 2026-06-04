@@ -1,0 +1,2 @@
+# Prettier's parsers can not parse handlebar templates.
+theme/**/*.hbs

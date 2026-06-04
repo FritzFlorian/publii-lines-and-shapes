@@ -1,0 +1,28 @@
+<header class="topbar">
+    {{#if @website.logo}}
+        <a class="topbar__logo_wrapper" href="{{@website.url}}">
+            <img src="{{@website.logo}}" alt="{{@config.custom.textLogoAlt}}">
+        </a>
+    {{/if}}
+    <a class="topbar__title" href="{{@website.url}}">{{@website.name}}</a>
+    <button class="topbar__burger" popovertarget="sidebar" aria-label="{{@config.custom.textToggleMenuAriaLabel}}">
+        <span></span><span></span><span></span>
+    </button>
+</header>
+
+<aside id="sidebar" popover="auto" class="sidebar">
+    {{#if @website.logo}}
+        <a class="sidebar__logo_wrapper" href="{{@website.url}}">
+            <img src="{{@website.logo}}" alt="{{@config.custom.textLogoAlt}}">
+        </a>
+    {{/if}}
+    <a href="{{@website.url}}">
+        <span class="sidebar__title">{{@website.name}}</span>
+    </a>
+    <div class="sidebar__menu">
+        {{#if menus.mainMenu}}{{> menu menus.mainMenu}}{{/if}}
+    </div>
+    <div class="sidebar__secondary">
+        {{#if menus.footerMenu}}{{> menu menus.footerMenu}}{{/if}}
+    </div>
+</aside>

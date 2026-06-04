@@ -1,0 +1,13 @@
+{{#if @pagination}}
+    {{#checkIf @pagination.totalPages '>' 1}}
+        <nav class="pagination" aria-label="{{@config.custom.textPaginationNavAriaLabel}}">
+            {{#if @pagination.previousPage}}
+                <a class="pagination__link" href="{{@pagination.previousPageUrl}}" aria-label="{{@config.custom.textPaginationPrevAriaLabel}}">&larr;</a>
+            {{/if}}
+            <span class="pagination__info" aria-current="page">{{@pagination.currentPage}} / {{@pagination.totalPages}}</span>
+            {{#if @pagination.nextPage}}
+                <a class="pagination__link" href="{{@pagination.nextPageUrl}}" aria-label="{{@config.custom.textPaginationNextAriaLabel}}">&rarr;</a>
+            {{/if}}
+        </nav>
+    {{/checkIf}}
+{{/if}}

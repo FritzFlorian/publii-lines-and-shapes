@@ -1,0 +1,30 @@
+<svg class="intro__shape" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+    {{#checkIf shape '==' 'wave'}}
+        <path d="M 0 10 L 0 5 Q 25 -5 50 5 T 100 5 L 100 10 Z"/>
+    {{/checkIf}}
+    {{#checkIf shape '==' 'curve'}}
+        <path d="M 0 10 L 0 5 Q 50 -5 100 5 L 100 10 Z"/>
+    {{/checkIf}}
+    {{#checkIf shape '==' 'angle'}}
+        <path d="M 0 10 L 0 5 L 50 0 L 100 5 L 100 10 Z"/>
+    {{/checkIf}}
+    {{!-- Stepped variants: same geometry as the base shape, baseline shifted
+         up 1.5 / 3 viewBox units, stacked with descending opacity. The CSS
+         overflow: visible on .intro__shape lets the echo peaks (which sit
+         above the viewBox) render into the image area for a soft fade. --}}
+    {{#checkIf shape '==' 'waveSteps'}}
+        <path d="M 0 10 L 0 5 Q 25 -5 50 5 T 100 5 L 100 10 Z"/>
+        <path d="M 0 10 L 0 3.5 Q 25 -6.5 50 3.5 T 100 3.5 L 100 10 Z" fill-opacity="0.75"/>
+        <path d="M 0 10 L 0 2 Q 25 -8 50 2 T 100 2 L 100 10 Z" fill-opacity="0.5"/>
+    {{/checkIf}}
+    {{#checkIf shape '==' 'curveSteps'}}
+        <path d="M 0 10 L 0 5 Q 50 -5 100 5 L 100 10 Z"/>
+        <path d="M 0 10 L 0 3.5 Q 50 -6.5 100 3.5 L 100 10 Z" fill-opacity="0.75"/>
+        <path d="M 0 10 L 0 2 Q 50 -8 100 2 L 100 10 Z" fill-opacity="0.5"/>
+    {{/checkIf}}
+    {{#checkIf shape '==' 'angleSteps'}}
+        <path d="M 0 10 L 0 5 L 50 0 L 100 5 L 100 10 Z"/>
+        <path d="M 0 10 L 0 3.5 L 50 -1.5 L 100 3.5 L 100 10 Z" fill-opacity="0.75"/>
+        <path d="M 0 10 L 0 2 L 50 -3 L 100 2 L 100 10 Z" fill-opacity="0.5"/>
+    {{/checkIf}}
+</svg>

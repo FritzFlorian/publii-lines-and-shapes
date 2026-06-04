@@ -1,0 +1,8 @@
+<svg class="page-header__shape page-header__shape--{{position}}" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+    {{!-- Stepped straight lines: three horizontal bands stacked with descending
+         opacity. CSS overflow: visible lets the echo edges (y=2, y=3.5) render
+         outside the SVG box and bleed into the adjoining area. --}}
+    <path d="M 0 10 L 0 5 L 100 5 L 100 10 Z"/>
+    <path d="M 0 10 L 0 3.5 L 100 3.5 L 100 10 Z" fill-opacity="0.75"/>
+    <path d="M 0 10 L 0 2 L 100 2 L 100 10 Z" fill-opacity="0.5"/>
+</svg>

@@ -1,0 +1,22 @@
+{{> head}}
+{{> header}}
+
+<main>
+    <header class="page-header">
+        {{#if @config.custom.postsHeaderImage}}
+            <img class="page-header__media" src="{{@config.custom.postsHeaderImage}}" alt="{{title}}" loading="lazy">
+        {{/if}}
+        <div class="page-header__body">
+            {{> page-header-shape position="top"}}
+            <h1>{{@config.custom.textPostsHeaderTitle}}</h1>
+            {{#if @config.custom.textPostsHeaderDescription}}<p>{{@config.custom.textPostsHeaderDescription}}</p>{{/if}}
+            {{> pagination}}
+            {{> page-header-shape position="bottom"}}
+        </div>
+    </header>
+    <section class="page-content">
+        {{> posts-list}}
+    </section>
+
+    {{> footer}}
+</main>

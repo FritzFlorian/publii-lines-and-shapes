@@ -1,0 +1,230 @@
+{
+  "name": "lines-and-shapes",
+  "version": "0.1.0",
+  "author": "Florian Fritz",
+  "renderer": {
+    "createTagPages": false,
+    "createAuthorPages": false,
+    "createTagsList": false,
+    "createSearchPage": false,
+    "create404page": true,
+    "createContentStructure": true,
+    "renderRelatedPosts": false,
+    "renderSimilarPosts": false,
+    "renderPrevNextPosts": false
+  },
+  "supportedFeatures": {
+    "blockEditor": true,
+    "pages": true,
+    "postsPage": true
+  },
+  "menus": {
+    "mainMenu": "Main Menu",
+    "footerMenu": "Secondary Menu"
+  },
+  "files": {
+    "assetsPath": "assets",
+    "partialsPath": "partials"
+  },
+  "config": [
+    {
+      "name": "postsPerPage",
+      "label": "Posts Per Page",
+      "value": 6,
+      "type": "number"
+    },
+    {
+      "name": "tagsPostsPerPage",
+      "label": "Tags Posts Per Page",
+      "value": 6,
+      "type": "number"
+    },
+    {
+      "name": "authorsPostsPerPage",
+      "label": "Authors Posts Per Page",
+      "value": 6,
+      "type": "number"
+    },
+    {
+      "name": "excerptLength",
+      "label": "Excerpt Length",
+      "value": 45,
+      "type": "number"
+    },
+    {
+      "name": "logo",
+      "label": "Website Logo",
+      "value": "",
+      "type": "upload",
+      "upload": true
+    }
+  ],
+  "customConfig": [
+    {
+      "name": "featuredItemsSep",
+      "type": "separator",
+      "label": "Featured Posts and Pages",
+      "group": "Homepage"
+    },
+    {
+      "name": "featuredItems",
+      "label": "Featured Items",
+      "group": "Homepage",
+      "type": "repeater",
+      "value": [],
+      "structure": [
+        {
+          "name": "postId",
+          "label": "Post",
+          "type": "posts-dropdown",
+          "allowedPostStatus": ["published", "featured"],
+          "multiple": false,
+          "value": "",
+          "width": 100
+        },
+        {
+          "name": "description",
+          "label": "Description",
+          "type": "textarea",
+          "value": "",
+          "width": 100
+        },
+        {
+          "name": "pageId",
+          "label": "Page (used if post is empty)",
+          "type": "pages-dropdown",
+          "multiple": false,
+          "value": "",
+          "width": 100
+        },
+        {
+          "name": "color",
+          "label": "Background color",
+          "type": "colorpicker",
+          "outputFormat": "HEX",
+          "value": "",
+          "width": 100
+        },
+        {
+          "name": "shape",
+          "label": "Top divider shape",
+          "type": "dropdown",
+          "value": "wave",
+          "width": 100,
+          "options": [
+            { "value": "wave", "label": "Wave" },
+            { "value": "waveSteps", "label": "Wave (stepped)" },
+            { "value": "curve", "label": "Curve" },
+            { "value": "curveSteps", "label": "Curve (stepped)" },
+            { "value": "angle", "label": "Angle" },
+            { "value": "angleSteps", "label": "Angle (stepped)" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pageHeaderSep",
+      "type": "separator",
+      "label": "Page Header",
+      "group": "Page Header"
+    },
+    {
+      "name": "postsHeaderImage",
+      "label": "Posts page image",
+      "group": "Page Header",
+      "value": "",
+      "type": "upload",
+      "upload": true
+    },
+    {
+      "name": "translationSep",
+      "type": "separator",
+      "label": "Theme Texts (Translation)",
+      "group": "Theme Texts (Translation)"
+    },
+    {
+      "name": "textReadMore",
+      "label": "Read More Links on Homepage",
+      "group": "Theme Texts (Translation)",
+      "value": "Zum Thema",
+      "type": "text"
+    },
+    {
+      "name": "textRecentPostsTitle",
+      "label": "Recent Posts Heading on Homepage",
+      "group": "Theme Texts (Translation)",
+      "value": "Neueste Beiträge",
+      "type": "text"
+    },
+    {
+      "name": "textPostsHeaderTitle",
+      "label": "Title on Posts Overview Page",
+      "group": "Theme Texts (Translation)",
+      "value": "Alle Beiträge",
+      "type": "text"
+    },
+    {
+      "name": "textPostsHeaderDescription",
+      "label": "Text on Posts Overview Page",
+      "group": "Theme Texts (Translation)",
+      "value": "Übersicht aller Beiträge",
+      "type": "text"
+    },
+    {
+      "name": "textErrorTitle",
+      "label": "404 page title",
+      "group": "Theme Texts (Translation)",
+      "value": "Seite nicht gefunden",
+      "type": "text"
+    },
+    {
+      "name": "textErrorMessage",
+      "label": "404 page message",
+      "group": "Theme Texts (Translation)",
+      "value": "Die gesuchte Seite existiert nicht.",
+      "type": "text"
+    },
+    {
+      "name": "textErrorButton",
+      "label": "404 back-to-home button",
+      "group": "Theme Texts (Translation)",
+      "value": "Zur Startseite",
+      "type": "text"
+    },
+    {
+      "name": "textLogoAlt",
+      "label": "Homepage (logo alt-text)",
+      "group": "Theme Texts (Translation)",
+      "value": "Startseite",
+      "type": "text"
+    },
+    {
+      "name": "textToggleMenuAriaLabel",
+      "label": "Open Menu (aria-label)",
+      "group": "Theme Texts (Translation)",
+      "value": "Menü öffnen",
+      "type": "text"
+    },
+    {
+      "name": "textPaginationNavAriaLabel",
+      "label": "Post Pagination (aria-label)",
+      "group": "Theme Texts (Translation)",
+      "value": "Navigation Posts",
+      "type": "text"
+    },
+    {
+      "name": "textPaginationPrevAriaLabel",
+      "label": "Pagination previous page (aria-label)",
+      "group": "Theme Texts (Translation)",
+      "value": "Vorherige Seite",
+      "type": "text"
+    },
+    {
+      "name": "textPaginationNextAriaLabel",
+      "label": "Pagination next page (aria-label)",
+      "group": "Theme Texts (Translation)",
+      "value": "Nächste Seite",
+      "type": "text"
+    }
+  ]
+}

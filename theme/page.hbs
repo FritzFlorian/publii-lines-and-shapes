@@ -1,0 +1,26 @@
+{{> head}}
+{{> header}}
+
+<main>
+    {{#page}}
+        <article>
+            <header class="page-header">
+                {{#featuredImage}}
+                    {{#if url}}
+                        <img class="page-header__media" src="{{url}}" {{lazyload "eager"}} width="{{width}}" height="{{height}}" alt="{{alt}}">
+                    {{/if}}
+                {{/featuredImage}}
+                <div class="page-header__body">
+                    {{> page-header-shape position="top"}}
+                    <h1>{{title}}</h1>
+                    {{> page-header-shape position="bottom"}}
+                </div>
+            </header>
+            <div class="page-content">
+                {{{text}}}
+            </div>
+        </article>
+    {{/page}}
+
+    {{> footer}}
+</main>

@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# IntelliJ IDEA / JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Local Claude Settings
+.claude/settings.local.json
+
+# Ignore a local copy of the blank theme (used for reference of the APIs)
+theme-Blank/
