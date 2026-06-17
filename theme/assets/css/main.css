@@ -13,6 +13,7 @@ html {
   text-size-adjust: 100%;
   -moz-tab-size: 4;
   tab-size: 4;
+  background: var(--bg-sidebar);
 }
 
 body,
@@ -83,7 +84,7 @@ button {
   /* Default gap used at many places where we need spacing */
   --gap: 1.25rem;
   /* Max main content with on VERY large screens */
-  --content-max-w: 70rem;
+  --content-max-w: 116rem;
   /* Default transition speed */
   --transition: 250ms ease;
   /* intro section sizes */
@@ -94,8 +95,8 @@ button {
 
   /* --- Detailed Content Sizes --- */
   /* Sidebar content sizes (title and menu entries) */
-  --title-size: 4rem;
-  --title-size-mobile: 3rem;
+  --title-size: 3rem;
+  --title-size-mobile: 2.25rem;
   --menu-size: 1.5rem;
   --menu-size-mobile: 1.1rem;
   --secondary-menu-size: 0.85rem;
@@ -127,6 +128,8 @@ body {
   color: var(--text);
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1.6;
+  max-width: calc(var(--sidebar-w) + var(--content-max-w));
+  margin-inline: auto;
 }
 
 h1,
@@ -207,20 +210,7 @@ h6,
 @media (min-width: 701px) {
   body {
     display: grid;
-    /* Usually have fixed side-bar width, then main content fill the rest */
-    grid-template-columns:
-      0
-      var(--sidebar-w)
-      1fr
-      0;
-    /* For very big / wide monitors, center the content */
-    @media (min-width: 2000px) and (min-width: 100rem) {
-      grid-template-columns:
-        1fr
-        var(--sidebar-w)
-        minmax(0, var(--content-max-w))
-        1fr;
-    }
+    grid-template-columns: var(--sidebar-w) 1fr;
   }
   .topbar {
     /* Fully hide the topbar on desktop, it is only required for mobile navigation */
@@ -228,7 +218,7 @@ h6,
   }
 
   .sidebar {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1 / -1;
     width: auto;
     height: 100dvh;
@@ -239,7 +229,7 @@ h6,
   }
 
   body > main {
-    grid-column: 3;
+    grid-column: 2;
   }
 }
 
