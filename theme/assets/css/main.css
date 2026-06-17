@@ -238,8 +238,7 @@ h6,
     flex-direction: column;
   }
 
-  body > main,
-  body > .landing-page-block {
+  body > main {
     grid-column: 3;
   }
 }
