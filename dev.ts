@@ -6,14 +6,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
-import { fork, spawn } from "node:child_process";
+import { fork } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 // Configure dirs, may be made dynamic later on.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLII_DIR = path.resolve(__dirname, "..", "Publii");
 const SITES_DIR = path.join(PUBLII_DIR, "sites");
-const SITE_NAME = "linie-and-form";
+const SITE_NAME = "lines-and-shapes".toLowerCase();
 const THEME_NAME = "lines-and-shapes".toLowerCase(); // Publii expects this to be lower case!
 
 const siteDir = path.join(SITES_DIR, SITE_NAME);
