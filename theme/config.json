@@ -137,6 +137,38 @@
       "upload": true
     },
     {
+      "name": "faviconSep",
+      "type": "separator",
+      "label": "Favicon",
+      "group": "Favicon"
+    },
+    {
+      "name": "faviconUpload",
+      "label": "Upload favicon file",
+      "group": "Favicon",
+      "note": "The ideal size of a favicon is 16x16 pixels. Save your favicon as either favicon.png or favicon.ico",
+      "value": "",
+      "type": "smallupload",
+      "upload": true
+    },
+    {
+      "name": "faviconExtension",
+      "label": "Favicon extension",
+      "group": "Favicon",
+      "value": "image/x-icon",
+      "type": "select",
+      "options": [
+        {
+          "label": ".ico",
+          "value": "image/x-icon"
+        },
+        {
+          "label": ".png",
+          "value": "image/png"
+        }
+      ]
+    },
+    {
       "name": "translationSep",
       "type": "separator",
       "label": "Theme Texts (Translation)",
