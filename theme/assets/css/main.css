@@ -173,6 +173,10 @@ h6,
     /* slide-in animation once shown */
     transition:
       transform var(--transition),
+      overlay var(--transition),
+      display var(--transition);
+    transition:
+      transform var(--transition),
       overlay var(--transition) allow-discrete,
       display var(--transition) allow-discrete;
   }
@@ -187,6 +191,10 @@ h6,
     /* hidden by default */
     opacity: 0;
     /* animation when shown */
+    transition:
+      opacity var(--transition),
+      overlay var(--transition),
+      display var(--transition);
     transition:
       opacity var(--transition),
       overlay var(--transition) allow-discrete,
