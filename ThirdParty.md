@@ -12,9 +12,9 @@ Ideally, you include the following list on an attribution section in your webpag
 
 # Third Party Licenses
 
-## Theme "lines-and-forms"
+## Theme "lines-and-shapes"
 
-The theme "lines-and-forms" is published under the MIT license.
+The theme "lines-and-shapes" is published under the MIT license.
 
 ```
 The MIT License (MIT)
@@ -756,7 +756,7 @@ THE SOFTWARE.
 
 ## Blank Publii Theme
 
-The "lines-and-forms" theme was created with help of the Publii documentation and its source code (see notice above).
+The "lines-and-shapes" theme was created with help of the Publii documentation and its source code (see notice above).
 In addition, the blank theme provided by Publii (https://github.com/GetPublii/theme-Blank) was used as a reference / starting point.
 The blank Publii theme is licensed under MIT.
 
