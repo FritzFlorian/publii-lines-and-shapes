@@ -169,6 +169,75 @@
       ]
     },
     {
+      "name": "colorsSep",
+      "type": "separator",
+      "label": "Colors",
+      "group": "Colors"
+    },
+    {
+      "name": "colorBg",
+      "label": "Content background",
+      "note": "Background of the main content area.",
+      "group": "Colors",
+      "value": "#ffffff",
+      "type": "colorpicker",
+      "outputFormat": "HEX"
+    },
+    {
+      "name": "colorBgSidebar",
+      "label": "Secondary background",
+      "note": "Background of the sidebar, topbar, page headers, and table of contents.",
+      "group": "Colors",
+      "value": "#f2f1ed",
+      "type": "colorpicker",
+      "outputFormat": "HEX"
+    },
+    {
+      "name": "colorIntroBg",
+      "label": "Intro section color",
+      "note": "Background of the post / posts header.",
+      "group": "Colors",
+      "value": "#6f9aa3",
+      "type": "colorpicker",
+      "outputFormat": "HEX"
+    },
+    {
+      "name": "colorText",
+      "label": "Text color",
+      "note": "Main text color for headings and body copy.",
+      "group": "Colors",
+      "value": "#222222",
+      "type": "colorpicker",
+      "outputFormat": "HEX"
+    },
+    {
+      "name": "colorTextMuted",
+      "label": "Muted text",
+      "note": "Secondary text color for menus, dates, captions, and supporting information.",
+      "group": "Colors",
+      "value": "#666666",
+      "type": "colorpicker",
+      "outputFormat": "HEX"
+    },
+    {
+      "name": "colorAccent",
+      "label": "Accent color",
+      "note": "Highlight color for links and interactive elements on hover.",
+      "group": "Colors",
+      "value": "#c89d3a",
+      "type": "colorpicker",
+      "outputFormat": "HEX"
+    },
+    {
+      "name": "colorBorder",
+      "label": "Border color",
+      "note": "Color of dividers, section borders, and horizontal rules.",
+      "group": "Colors",
+      "value": "#e0ddd4",
+      "type": "colorpicker",
+      "outputFormat": "HEX"
+    },
+    {
       "name": "translationSep",
       "type": "separator",
       "label": "Theme Texts (Translation)",

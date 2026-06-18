@@ -29,7 +29,9 @@
         {{/if}}
     {{/if}}
 
+    {{!-- main.css is the unminified source; style.css is minified by Publii and drops modern CSS features (nesting, scroll-driven animations, @starting-style) used by this theme. --}}
     <link rel="stylesheet" href="{{css "main.css"}}">
+    {{> color-vars}}
     {{{@headCustomCode}}}
 </head>
 <body>
