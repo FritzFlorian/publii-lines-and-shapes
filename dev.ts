@@ -20,7 +20,8 @@ const siteDir = path.join(SITES_DIR, SITE_NAME);
 const siteThemeLink = path.join(siteDir, "input", "themes", THEME_NAME);
 const appThemeLink = path.join(PUBLII_DIR, "themes", THEME_NAME);
 const themeSource = path.join(__dirname, "theme");
-const configPath = path.join(siteDir, "input", "config", "site.config.json");
+const siteConfigDir = path.join(siteDir, "input", "config");
+const siteConfigPath = path.join(siteConfigDir, "site.config.json");
 const workerPath = path.join(
   PUBLII_DIR,
   "app",
@@ -58,7 +59,7 @@ function renderOnce(): Promise<void> {
     copyThemeTo(siteThemeLink);
     copyThemeTo(appThemeLink);
 
-    const siteConfig = JSON.parse(fs.readFileSync(configPath, "utf8"));
+    const siteConfig = JSON.parse(fs.readFileSync(siteConfigPath, "utf8"));
     if (siteConfig.theme !== THEME_NAME) {
       return reject(
         new Error(
@@ -294,6 +295,11 @@ function startWatcher(): void {
   }
 
   fs.watch(themeSource, { recursive: true }, () => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(trigger, 200);
+  });
+
+  fs.watch(siteConfigDir, { recursive: false }, () => {
     if (timer) clearTimeout(timer);
     timer = setTimeout(trigger, 200);
   });
