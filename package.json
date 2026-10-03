@@ -5,27 +5,33 @@
   "type": "module",
   "description": "Publii theme with fast-iteration preview loop",
   "scripts": {
-    "livePreview": "node dev.ts --watch",
-    "buildPreview": "node dev.ts",
+    "initiate": "pnpm install --frozen-lockfile",
     "typecheck": "tsc",
     "format": "prettier . --check",
-    "format:fix": "prettier . --write"
+    "format:fix": "prettier . --write",
+    "reference": "node scripts/reference.ts",
+    "preview": "node scripts/preview.ts --watch",
+    "preview:once": "node scripts/preview.ts",
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots",
+    "host:setup": "node scripts/host/setup.ts",
+    "host:start": "node scripts/host/start.ts",
+    "host:save": "node scripts/host/content.ts save",
+    "host:load": "node scripts/host/content.ts load"
   },
   "devDependencies": {
+    "@playwright/test": "catalog:",
     "@types/node": "catalog:",
+    "npm": "catalog:",
+    "playwright": "catalog:",
     "prettier": "catalog:",
     "typescript": "catalog:"
   },
-  "packageManager": "pnpm@10.30.0",
+  "packageManager": "pnpm@11.28.9",
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "24.14.0",
-      "onFail": "download"
-    },
-    "packageManager": {
-      "name": "pnpm",
-      "version": "10.30.0",
+      "version": "26.13.0",
       "onFail": "download"
     }
   }

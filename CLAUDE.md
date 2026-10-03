@@ -2,13 +2,13 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-This is a Publii theme. For repo layout, dev commands, and how the preview loop works, see `README.md` and the comments in `dev.ts`.
+This is a Publii theme. For dev commands see `README.md`; the tooling lives in `scripts/` (start with `scripts/paths.ts` and `scripts/preview.ts`).
 
-## Reference dependency: `theme-Blank/`
+## Reference dependency: `reference/`
 
-A local checkout of Publii's official Blank theme should sit at `theme-Blank/` in the repo root. It is **gitignored** (reference only — never modify or commit it) and is the source of truth for which Handlebars helpers, partials, context variables, and `config.json` fields Publii actually supports. Cross-reference it before assuming an API exists.
+`pnpm reference` clones Publii's source (at the release pinned in `publii.version.json`) to `reference/Publii` and the latest official empty theme ([theme-Blank](https://github.com/GetPublii/theme-Blank)) to `reference/empty-theme`. The folder is **gitignored** (reference only — never modify or commit it) and is the source of truth for which Handlebars helpers, partials, context variables, and `config.json` fields Publii actually supports. Cross-reference it (and the docs at https://getpublii.com/dev/) before assuming an API exists.
 
-If `theme-Blank/` is missing, **stop and tell the user** rather than guessing — the rest of the work depends on this reference being trustworthy. If you suspect it's out of date, check with git against the Publii checkout (e.g. diff `theme-Blank/` against the blank theme in `../Publii`) rather than asking the user.
+If `reference/` is missing or you suspect it's out of date, re-run `pnpm reference` (it deletes and re-clones) rather than guessing or asking the user.
 
 ## How to work in this repo
 

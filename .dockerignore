@@ -1,0 +1,7 @@
+# The image build only needs what the Dockerfile copies.
+*
+!publii.version.json
+!scripts/fetch-plugins.ts
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml

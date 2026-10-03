@@ -1,8 +1,8 @@
 # Introduction
 
 This theme is built using third party, open source software.
-Any website that is build on this theme is therefore also based on this third party software.
-The following section lists - without any gurantee for correctness - the third party software used and its licenses.
+Any website that is built on this theme is therefore also based on this third party software.
+The following section lists - without any guarantee for correctness - the third party software used and its licenses.
 The sections only include software relevant for the distributed theme, not software used during development.
 
 The theme itself is licensed under MIT.
@@ -43,7 +43,7 @@ THE SOFTWARE.
 
 ## Publii
 
-Websites based on this theme use Publii to ***generate*** their final content.
+Websites based on this theme use Publii to **_generate_** their final content.
 The theme itself was created using the Publii's documentation and its source code was used to debug issues during development.
 Publii (https://getpublii.com/) is published under the GNU General Public License (GPL-3.0).
 
@@ -727,7 +727,7 @@ Public License instead of this License.  But first, please read
 ## Cinzel Font
 
 The theme uses the `Cinzel` font.
-The font is licenced under the SIL Open Font License:
+The font is licensed under the SIL Open Font License:
 
 ```
 Copyright (c) 2012 Natanael Gama (info@ndiscovered.com), with Reserved Font Name 'Cinzel'

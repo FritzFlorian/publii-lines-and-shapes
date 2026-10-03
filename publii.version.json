@@ -1,0 +1,16 @@
+{
+  "publii": {
+    "sourceRepo": "https://github.com/GetPublii/Publii.git",
+    "sourceRef": "v.0.47.9-build-17481"
+  },
+  "emptyTheme": {
+    "repo": "https://github.com/GetPublii/theme-Blank.git"
+  },
+  "plugins": [
+    {
+      "name": "coreLightboxGallery",
+      "version": "1.2.0",
+      "url": "https://getpublii.com/download/plugins/coreLightboxGallery_1.2.0.zip"
+    }
+  ]
+}

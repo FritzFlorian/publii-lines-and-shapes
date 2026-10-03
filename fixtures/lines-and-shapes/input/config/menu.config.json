@@ -1,0 +1,76 @@
+[
+    {
+        "name": "Main Menu",
+        "position": "mainMenu",
+        "items": [
+            {
+                "id": 1794153750320,
+                "label": "Eintrag A",
+                "title": "",
+                "type": "page",
+                "target": "_self",
+                "rel": "",
+                "link": 1,
+                "cssClass": "",
+                "isHidden": false,
+                "items": []
+            },
+            {
+                "id": 1794153762863,
+                "label": "Eintrag B",
+                "title": "",
+                "type": "page",
+                "target": "_self",
+                "rel": "",
+                "link": 2,
+                "cssClass": "",
+                "isHidden": false,
+                "items": []
+            },
+            {
+                "id": 1794153777520,
+                "label": "Eintrag C",
+                "title": "",
+                "type": "page",
+                "target": "_self",
+                "rel": "",
+                "link": 3,
+                "cssClass": "",
+                "isHidden": false,
+                "items": []
+            }
+        ],
+        "maxLevels": "-1"
+    },
+    {
+        "name": "Footer Menu",
+        "position": "footerMenu",
+        "items": [
+            {
+                "id": 1794153814237,
+                "label": "Eintrag D",
+                "title": "",
+                "type": "page",
+                "target": "_self",
+                "rel": "",
+                "link": 4,
+                "cssClass": "",
+                "isHidden": false,
+                "items": []
+            },
+            {
+                "id": 1794153803131,
+                "label": "Eintrag E",
+                "title": "",
+                "type": "page",
+                "target": "_self",
+                "rel": "",
+                "link": 5,
+                "cssClass": "",
+                "isHidden": false,
+                "items": []
+            }
+        ],
+        "maxLevels": "-1"
+    }
+]

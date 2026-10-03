@@ -1,0 +1,24 @@
+{
+  "name": "lines-and-shapes",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspace/mytheme",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/mytheme,type=bind,consistency=cached",
+  // Default: the image's non-root `node`, whose uid/gid the IDE matches to the host
+  // user, so files written into the bind-mounted repo are owned by you.
+  // Rootless Docker maps container root to the host user instead (and `node` to an
+  // unprivileged subuid that can't write the repo): set
+  // LINES_AND_SHAPES_CONTAINER_USER=root in the environment your IDE starts from.
+  "remoteUser": "${localEnv:LINES_AND_SHAPES_CONTAINER_USER:node}",
+  "containerEnv": {
+    // Read by scripts/paths.ts.
+    "LINES_AND_SHAPES_DEVCONTAINER": "1"
+  },
+  // PORT in scripts/paths.ts; forwarded to the host's 127.0.0.1, matching the
+  // preview server's bind and Host allow-list.
+  "forwardPorts": [4321],
+  // Every start: reconcile deps after lockfile changes.
+  "postStartCommand": "pnpm install --frozen-lockfile"
+}

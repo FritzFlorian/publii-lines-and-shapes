@@ -1,0 +1,64 @@
+{
+    "config": {
+        "postsPerPage": 6,
+        "tagsPostsPerPage": 6,
+        "authorsPostsPerPage": 6,
+        "excerptLength": 45,
+        "logo": "media/website/lf-icon.svg"
+    },
+    "customConfig": {
+        "featuredItems": [
+            {
+                "postId": "",
+                "description": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.",
+                "pageId": 1,
+                "color": "#CABDAF",
+                "shape": "angleSteps"
+            },
+            {
+                "postId": 10,
+                "description": "Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit",
+                "pageId": "",
+                "color": "#D2ABAB",
+                "shape": "waveSteps"
+            },
+            {
+                "postId": "",
+                "description": "Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.",
+                "pageId": 6,
+                "color": "#C8E3BF",
+                "shape": "angleSteps"
+            }
+        ],
+        "postsHeaderImage": "media/website/cf3c204f10eadfc600.jpg",
+        "faviconUpload": "media/website/lf-icon-64.png",
+        "faviconExtension": "image/png",
+        "colorBg": "#ffffff",
+        "colorBgSidebar": "#f2f1ed",
+        "colorIntroBg": "#6f9aa3",
+        "colorText": "#222222",
+        "colorTextMuted": "#666666",
+        "colorAccent": "#c89d3a",
+        "colorBorder": "#e0ddd4",
+        "textReadMore": "Zum Thema",
+        "textRecentPostsTitle": "Neueste Beiträge",
+        "textPostsHeaderTitle": "Alle Beiträge",
+        "textPostsHeaderDescription": "Übersicht aller Beiträge",
+        "textErrorTitle": "Seite nicht gefunden",
+        "textErrorMessage": "Die gesuchte Seite existiert nicht.",
+        "textErrorButton": "Zur Startseite",
+        "textLogoAlt": "Startseite",
+        "textToggleMenuAriaLabel": "Menü öffnen",
+        "textPaginationNavAriaLabel": "Navigation Posts",
+        "textPaginationPrevAriaLabel": "Vorherige Seite",
+        "textPaginationNextAriaLabel": "Nächste Seite"
+    },
+    "postConfig": {},
+    "pageConfig": {},
+    "tagConfig": {},
+    "authorConfig": {},
+    "defaultTemplates": {
+        "post": "",
+        "page": ""
+    }
+}

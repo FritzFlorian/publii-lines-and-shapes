@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+.pnpm-store/
 
 # IntelliJ IDEA / JetBrains
 .idea/
@@ -9,7 +10,12 @@ node_modules/
 out/
 
 # Local Claude Settings
-.claude/settings.local.json
+.claude/
 
-# Ignore a local copy of the blank theme (used for reference of the APIs)
-theme-Blank/
+# Checkouts from `pnpm reference` and `pnpm host:setup`
+/reference/
+/.publii-host/
+
+# Playwright output
+test-results/
+playwright-report/

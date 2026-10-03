@@ -83,8 +83,12 @@ button {
   --topbar-logo-h: 2.5rem;
   /* Default gap used at many places where we need spacing */
   --gap: 1.25rem;
-  /* Max main content with on VERY large screens */
-  --content-max-w: 116rem;
+  /* Max width of the actual content (text, cards) on VERY large screens */
+  --content-max-w: 80rem;
+  /* Horizontal padding of content blocks: the default gap on small screens,
+     growing on wide screens so the content stays centered and at most
+     --content-max-w wide, while backgrounds still span the full width. */
+  --content-inset: max(var(--gap), (100% - var(--content-max-w)) / 2);
   /* Default transition speed */
   --transition: 250ms ease;
   /* intro section sizes */
@@ -128,8 +132,6 @@ body {
   color: var(--text);
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1.6;
-  max-width: calc(var(--sidebar-w) + var(--content-max-w));
-  margin-inline: auto;
 }
 
 h1,
@@ -425,7 +427,7 @@ body:has(#sidebar:popover-open) .topbar__burger span:nth-child(3) {
   flex-direction: column;
   background: var(--intro-bg);
   gap: var(--gap);
-  padding: 0 var(--gap) var(--gap) var(--gap);
+  padding: 0 var(--content-inset) var(--gap);
 }
 .intro__body h2 {
   margin-top: -1.5rem;
@@ -485,7 +487,7 @@ body:has(#sidebar:popover-open) .topbar__burger span:nth-child(3) {
   flex-direction: column;
   background: var(--bg-sidebar);
   gap: var(--gap);
-  padding: var(--gap);
+  padding: var(--gap) var(--content-inset);
 }
 .page-header__body h1 {
   z-index: 1;
@@ -518,7 +520,7 @@ body:has(#sidebar:popover-open) .topbar__burger span:nth-child(3) {
 }
 
 .page-content {
-  padding: var(--gap);
+  padding: var(--gap) var(--content-inset);
   display: flex;
   flex-direction: column;
   gap: var(--gap);
@@ -710,7 +712,7 @@ body {
 
 .site-footer {
   margin: 2rem auto 0;
-  padding: var(--gap);
+  padding: var(--gap) var(--content-inset);
   border-top: 1px solid var(--border);
   color: var(--text-muted);
   font-size: 0.85rem;

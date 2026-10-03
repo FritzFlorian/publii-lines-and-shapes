@@ -3,7 +3,17 @@ minimumReleaseAge: 20000
 blockExoticSubdeps: true
 trustPolicy: no-downgrade
 
+# Allow to auto re-create node_modules.
+confirmModulesPurge: false
+# Warn (instead of auto-installing) when node_modules is out of date before
+# running a script; run `pnpm initiate` to sync.
+verifyDepsBeforeRun: warn
+
 catalog:
   typescript: 6.0.2
   prettier: 3.8.3
+  playwright: 1.60.0
+  "@playwright/test": 1.60.0
   "@types/node": 25.6.0
+  # Builds Publii on the host (scripts/host/setup.ts explains the pin).
+  npm: 11.19.1

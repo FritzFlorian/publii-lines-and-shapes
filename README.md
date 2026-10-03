@@ -1,27 +1,42 @@
 # Lines and Shapes
 
-A modern [Publii](https://getpublii.com/dev/) theme focusing on content displayed on the landing page.
-Suited better for portfolios or small business operations (like an artist), less for traditional blogs.
-Only `theme/` is shipped; everything at the repo root exists to support development.
-If you plan on using this theme reference [the third party notice](./ThirdParty.md) for proper attribution.
+A modern [Publii](https://getpublii.com/dev/) theme that puts content on the landing page; suited to portfolios and small businesses (like an artist) rather than traditional blogs.
+Only `theme/` ships; everything else supports development.
+If you use this theme, see [the third party notice](./ThirdParty.md) for attribution.
 
 ## Translations
 
-All theme text strings (error page, aria-labels, etc.) are editable under **Theme Settings → Further Theme Texts (Translation)**.
-The defaults are German; change any value there to adapt the theme to another language.
+All theme texts default to German; change them under **Theme Settings → Further Theme Texts (Translation)**.
 
-## Develop
+## Develop (dev container)
+
+Open the repo in the dev container; rebuild it after changing `publii.version.json`.
+Previews and tests render the committed site content in `fixtures/lines-and-shapes/input/`.
+
+The container runs as the non-root `node` user. With **rootless Docker**, set `LINES_AND_SHAPES_CONTAINER_USER=root` in the environment your IDE starts from (e.g. `~/.profile`, then log in again), otherwise the container can't write to the repo; rootless Docker maps container root to your own user.
 
 ```sh
-pnpm install
-pnpm livePreview   # render + serve at http://127.0.0.1:4321 with file-watch and SSE live-reload
-pnpm buildPreview  # one-shot render, no server
-pnpm typecheck     # tsc --noEmit
-pnpm format        # prettier --check (handlebars templates are excluded — see .prettierignore)
-pnpm format:fix
+pnpm preview       # render, serve http://127.0.0.1:4321 and live-reload on save
+pnpm preview:once  # render once
+pnpm test          # visual regression against tests/baselines/
+pnpm test:update   # re-record the baselines
+pnpm typecheck
+pnpm format        # or format:fix
 ```
 
-There is no test suite.
+## Author content (optional, Linux host)
 
-`pnpm livePreview` and `pnpm buildPreview` expect a Publii checkout at `../Publii` (sibling to this repo) with a site named `lines-and-shapes` whose theme is set to `lines-and-shapes` (lowercase).
-The script forks Publii's renderer worker directly as a child process so iteration skips the Electron UI; see `dev.ts` for details.
+Site content is edited in the Publii app, built from source on the host.
+
+```sh
+pnpm host:setup    # build the pinned Publii and copy the fixture in; follow its prompts
+pnpm host:start    # copy theme/ into the app and start it
+pnpm host:save     # app → fixture (then commit)
+pnpm host:load     # fixture → app (e.g. after git pull)
+```
+
+## Reference sources
+
+```sh
+pnpm reference     # clone the pinned Publii and the Blank theme into reference/ (read-only)
+```

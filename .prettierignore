@@ -1,2 +1,9 @@
+# Prettier also skips everything in .gitignore.
+
 # Prettier's parsers can not parse handlebar templates.
 theme/**/*.hbs
+
+# Generated: by pnpm, Publii and Playwright.
+pnpm-lock.yaml
+fixtures/
+tests/baselines/

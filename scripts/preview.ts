@@ -1,27 +1,27 @@
-// Fast-iteration preview script for MyTheme.
-// Forks Publii's renderer worker directly, skipping the Electron UI.
-// One-shot: `node dev.ts` renders once; open preview/index.html yourself.
-// Watch:    `node dev.ts --watch` renders, serves, and live-reloads on save.
+// Preview loop: forks Publii's renderer worker directly, skipping the Electron UI.
+// `node scripts/preview.ts` renders once; `--watch` also serves and live-reloads on save.
 
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
 import { fork } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import {
+  CONTAINER_PUBLII_DIR as PUBLII_DIR,
+  FIXTURE_INPUT_DIR,
+  PORT,
+  THEME_NAME,
+  THEME_SOURCE_DIR,
+  requireContainer,
+  siteInputDir,
+} from "./paths.ts";
+import { copyTheme, mirrorInput } from "./site-sync.ts";
 
-// Configure dirs, may be made dynamic later on.
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PUBLII_DIR = path.resolve(__dirname, "..", "Publii");
-const SITES_DIR = path.join(PUBLII_DIR, "sites");
-const SITE_NAME = "lines-and-shapes".toLowerCase();
-const THEME_NAME = "lines-and-shapes".toLowerCase(); // Publii expects this to be lower case!
+requireContainer("pnpm preview");
 
-const siteDir = path.join(SITES_DIR, SITE_NAME);
-const siteThemeLink = path.join(siteDir, "input", "themes", THEME_NAME);
-const appThemeLink = path.join(PUBLII_DIR, "themes", THEME_NAME);
-const themeSource = path.join(__dirname, "theme");
-const siteConfigDir = path.join(siteDir, "input", "config");
-const siteConfigPath = path.join(siteConfigDir, "site.config.json");
+const sitesDir = path.join(PUBLII_DIR, "sites");
+const inputDir = siteInputDir(PUBLII_DIR);
+const siteThemeDir = path.join(inputDir, "themes", THEME_NAME);
+const siteConfigPath = path.join(inputDir, "config", "site.config.json");
 const workerPath = path.join(
   PUBLII_DIR,
   "app",
@@ -30,35 +30,24 @@ const workerPath = path.join(
   "renderer",
   "preview.js",
 );
-const previewDir = path.join(siteDir, "preview");
+const previewDir = path.join(path.dirname(inputDir), "preview");
 const previewRoot = path.resolve(previewDir);
 
-const PORT = 4321;
 const HOSTS = new Set<string>([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
-const ORIGINS = new Set<string>([
-  `http://127.0.0.1:${PORT}`,
-  `http://localhost:${PORT}`,
-]);
 
 // ---- build preview ------------------------------------------------------------
 
 type WorkerMessage = {
   type?: string;
-  result?: true | string;
+  result?: true | string | { message: string; desc?: string }[];
   progress?: number;
   message?: string;
 };
 
-function copyThemeTo(target: string): void {
-  fs.rmSync(target, { recursive: true, force: true });
-  fs.cpSync(themeSource, target, { recursive: true });
-}
-
 function renderOnce(): Promise<void> {
   return new Promise((resolve, reject) => {
-    copyThemeTo(siteThemeLink);
-    copyThemeTo(appThemeLink);
-
+    mirrorInput(FIXTURE_INPUT_DIR, inputDir);
+    copyTheme(siteThemeDir);
     const siteConfig = JSON.parse(fs.readFileSync(siteConfigPath, "utf8"));
     if (siteConfig.theme !== THEME_NAME) {
       return reject(
@@ -69,6 +58,7 @@ function renderOnce(): Promise<void> {
     }
 
     const child = fork(workerPath, [], {
+      cwd: PUBLII_DIR,
       stdio: ["inherit", "inherit", "inherit", "ipc"],
     });
     let settled = false;
@@ -76,7 +66,7 @@ function renderOnce(): Promise<void> {
     child.send({
       type: "dependencies",
       appDir: PUBLII_DIR,
-      sitesDir: SITES_DIR,
+      sitesDir,
       siteConfig,
       itemID: false,
       postData: false,
@@ -93,7 +83,10 @@ function renderOnce(): Promise<void> {
           console.log("\nrender OK");
           resolve();
         } else {
-          reject(new Error("render failed: " + msg.result));
+          const detail = Array.isArray(msg.result)
+            ? msg.result.map((e) => e.desc || e.message).join("\n")
+            : msg.result;
+          reject(new Error("render failed: " + detail));
         }
       } else if (msg.progress !== undefined || msg.message) {
         console.log(`[${msg.progress ?? "--"}%] ${msg.message ?? msg.type}`);
@@ -140,7 +133,7 @@ function broadcastReload(): void {
 function handleSSE(req: http.IncomingMessage, res: http.ServerResponse): void {
   const origin = req.headers.origin;
   // Same-origin EventSource may omit Origin; only reject if set and foreign.
-  if (origin && !ORIGINS.has(origin)) {
+  if (origin && origin !== `http://${req.headers.host}`) {
     res.writeHead(403).end();
     return;
   }
@@ -160,85 +153,37 @@ function serveStatic(
   res: http.ServerResponse,
   pathname: string,
 ): void {
-  let decoded: string;
+  let file: string;
   try {
-    decoded = decodeURIComponent(pathname);
-  } catch {
-    res.writeHead(400).end();
-    return;
-  }
-
-  let resolved = path.resolve(previewRoot, "." + decoded);
-  if (
-    resolved !== previewRoot &&
-    !resolved.startsWith(previewRoot + path.sep)
-  ) {
-    res.writeHead(403).end();
-    return;
-  }
-
-  let stat: fs.Stats;
-  try {
-    stat = fs.statSync(resolved);
+    file = path.resolve(previewRoot, "." + decodeURIComponent(pathname));
+    if (fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+    // Resolve symlinks before the containment check, so none can escape previewRoot.
+    file = fs.realpathSync(file);
   } catch {
     res.writeHead(404).end();
     return;
   }
-
-  if (stat.isDirectory()) {
-    const indexPath = path.join(resolved, "index.html");
-    try {
-      stat = fs.statSync(indexPath);
-    } catch {
-      res.writeHead(404).end();
-      return;
-    }
-    resolved = indexPath;
-  }
-
-  // Re-check containment after symlink resolution, so a symlink pointing
-  // outside previewRoot can't be used to escape.
-  let real: string;
-  try {
-    real = fs.realpathSync(resolved);
-  } catch {
-    res.writeHead(404).end();
-    return;
-  }
-  if (real !== previewRoot && !real.startsWith(previewRoot + path.sep)) {
+  if (file !== previewRoot && !file.startsWith(previewRoot + path.sep)) {
     res.writeHead(403).end();
     return;
   }
 
-  const ext = path.extname(real).toLowerCase();
-  const mime = MIME[ext] ?? "application/octet-stream";
-
+  const ext = path.extname(file).toLowerCase();
+  let body = fs.readFileSync(file);
   if (ext === ".html") {
-    let html = fs.readFileSync(real, "utf8");
-    // Publii bakes absolute file:// URLs into preview output (see
-    // renderer.js:553 — domain is forced to 'file:///' + outputDir in
-    // preview mode, regardless of the relativeUrls flag). Strip that
-    // prefix so links resolve against our HTTP server instead.
-    html = html.replaceAll("file://" + previewRoot, "");
+    // Publii's preview mode bakes absolute file://<outputDir> URLs into the
+    // output; strip them so links resolve against this server.
+    let html = body.toString("utf8").replaceAll("file://" + previewRoot, "");
     html = html.includes("</body>")
       ? html.replace("</body>", RELOAD_SNIPPET + "</body>")
       : html + RELOAD_SNIPPET;
-    const buf = Buffer.from(html);
-    res.writeHead(200, { "Content-Type": mime, "Content-Length": buf.length });
-    if (req.method === "HEAD") {
-      res.end();
-      return;
-    }
-    res.end(buf);
-    return;
+    body = Buffer.from(html);
   }
-
-  res.writeHead(200, { "Content-Type": mime, "Content-Length": stat.size });
-  if (req.method === "HEAD") {
-    res.end();
-    return;
-  }
-  fs.createReadStream(real).pipe(res);
+  res.writeHead(200, {
+    "Content-Type": MIME[ext] ?? "application/octet-stream",
+    "Content-Length": body.length,
+  });
+  res.end(req.method === "HEAD" ? undefined : body);
 }
 
 function handleRequest(
@@ -294,27 +239,23 @@ function startWatcher(): void {
     }
   }
 
-  fs.watch(themeSource, { recursive: true }, () => {
+  function schedule(): void {
     if (timer) clearTimeout(timer);
     timer = setTimeout(trigger, 200);
-  });
+  }
 
-  fs.watch(siteConfigDir, { recursive: false }, () => {
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(trigger, 200);
-  });
+  // Theme sources and the fixture's site settings.
+  fs.watch(THEME_SOURCE_DIR, { recursive: true }, schedule);
+  fs.watch(path.join(FIXTURE_INPUT_DIR, "config"), schedule);
 }
 
 // ---- entry -----------------------------------------------------------------
 
-const watch = process.argv.includes("--watch");
-
 try {
   await renderOnce();
-  if (watch) {
+  if (process.argv.includes("--watch")) {
     await startServer();
-    const url = `http://127.0.0.1:${PORT}/`;
-    console.log(`live preview: ${url}`);
+    console.log(`live preview: http://127.0.0.1:${PORT}/`);
     startWatcher();
   } else {
     console.log("preview: file://" + path.join(previewDir, "index.html"));

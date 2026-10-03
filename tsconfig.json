@@ -3,8 +3,9 @@
     "target": "esnext",
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    "lib": ["esnext"],
+    "lib": ["esnext", "dom"],
     "types": ["node"],
+    "resolveJsonModule": true,
 
     "strict": true,
     "noEmit": true,
@@ -17,5 +18,5 @@
     "erasableSyntaxOnly": true
   },
   "include": ["**/*.ts"],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "reference", ".publii-host"]
 }
