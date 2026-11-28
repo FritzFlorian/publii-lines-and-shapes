@@ -2,7 +2,7 @@
 
 A modern [Publii](https://getpublii.com/dev/) theme that puts content on the landing page; suited to portfolios and small businesses (like an artist) rather than traditional blogs.
 Only `theme/` ships; everything else supports development.
-If you use this theme, see [the third party notice](./ThirdParty.md) for attribution.
+If you use this theme, see [the third party notice](./theme/ThirdParty.md) for attribution.
 
 ## Translations
 
@@ -34,6 +34,13 @@ pnpm host:start    # copy theme/ into the app and start it
 pnpm host:save     # app → fixture (then commit)
 pnpm host:load     # fixture → app (e.g. after git pull)
 ```
+
+## Release
+
+1. Bump `version` in `theme/config.json` in a PR and merge it.
+2. Run the **Release** workflow on `main` (Actions tab; repo owner only).
+
+It tags the commit `v<version>` and attaches `lines-and-shapes-<version>.zip`, installable via Publii's theme upload. An existing version is rejected.
 
 ## Reference sources
 
