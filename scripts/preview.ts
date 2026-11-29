@@ -30,8 +30,11 @@ const workerPath = path.join(
   "renderer",
   "preview.js",
 );
-const previewDir = path.join(path.dirname(inputDir), "preview");
-const previewRoot = path.resolve(previewDir);
+// Rendered as for deployment (previewMode: false), so the output is what gets published.
+const outputDir = path.join(path.dirname(inputDir), "output");
+const outputRoot = path.resolve(outputDir);
+// The site's domain from its settings, read on each render; the server strips it.
+let siteDomain = "";
 
 const HOSTS = new Set<string>([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 
@@ -56,6 +59,7 @@ function renderOnce(): Promise<void> {
         ),
       );
     }
+    siteDomain = siteConfig.domain;
 
     const child = fork(workerPath, [], {
       cwd: PUBLII_DIR,
@@ -70,7 +74,7 @@ function renderOnce(): Promise<void> {
       siteConfig,
       itemID: false,
       postData: false,
-      previewMode: true,
+      previewMode: false,
       mode: "full",
       previewLocation: "",
     });
@@ -155,15 +159,15 @@ function serveStatic(
 ): void {
   let file: string;
   try {
-    file = path.resolve(previewRoot, "." + decodeURIComponent(pathname));
+    file = path.resolve(outputRoot, "." + decodeURIComponent(pathname));
     if (fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
-    // Resolve symlinks before the containment check, so none can escape previewRoot.
+    // Resolve symlinks before the containment check, so none can escape outputRoot.
     file = fs.realpathSync(file);
   } catch {
     res.writeHead(404).end();
     return;
   }
-  if (file !== previewRoot && !file.startsWith(previewRoot + path.sep)) {
+  if (file !== outputRoot && !file.startsWith(outputRoot + path.sep)) {
     res.writeHead(403).end();
     return;
   }
@@ -171,9 +175,12 @@ function serveStatic(
   const ext = path.extname(file).toLowerCase();
   let body = fs.readFileSync(file);
   if (ext === ".html") {
-    // Publii's preview mode bakes absolute file://<outputDir> URLs into the
-    // output; strip them so links resolve against this server.
-    let html = body.toString("utf8").replaceAll("file://" + previewRoot, "");
+    // Publii bakes the site's domain into absolute URLs; strip it so links
+    // resolve against this server. The bare domain (the home link) becomes "/".
+    let html = body.toString("utf8");
+    if (siteDomain) {
+      html = html.replaceAll(siteDomain + "/", "/").replaceAll(siteDomain, "/");
+    }
     html = html.includes("</body>")
       ? html.replace("</body>", RELOAD_SNIPPET + "</body>")
       : html + RELOAD_SNIPPET;
@@ -258,7 +265,7 @@ try {
     console.log(`live preview: http://127.0.0.1:${PORT}/`);
     startWatcher();
   } else {
-    console.log("preview: file://" + path.join(previewDir, "index.html"));
+    console.log("output: " + outputDir);
   }
 } catch (e) {
   console.error(e);

@@ -8,7 +8,7 @@
         "color": 1,
         "icon": "web-edit-2"
     },
-    "domain": "",
+    "domain": "https://fritzflorian.github.io/publii-lines-and-shapes",
     "language": "de",
     "spellchecking": false,
     "advanced": {
@@ -37,7 +37,7 @@
         "twitterUsername": "",
         "metaTitle": "%sitename",
         "metaDescription": "",
-        "noIndexThisPage": false,
+        "noIndexThisPage": true,
         "noIndexForChatGPTBot": false,
         "noIndexForChatGPTUser": false,
         "noIndexForCommonCrawlBots": false,
@@ -173,7 +173,7 @@
         }
     },
     "deployment": {
-        "protocol": "",
+        "protocol": "manual",
         "relativeUrls": false,
         "port": "",
         "server": "",
@@ -233,9 +233,10 @@
             "prefix": ""
         },
         "manual": {
-            "output": "catalog",
+            "output": "zip-archive",
             "outputDirectory": ""
-        }
+        },
+        "cachedDomain": ""
     },
     "theme": "lines-and-shapes"
 }
