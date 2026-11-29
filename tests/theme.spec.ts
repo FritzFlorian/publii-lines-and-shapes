@@ -14,6 +14,9 @@ import { test, expect, type Page } from "@playwright/test";
 // Positions: "0_top" is what a visitor sees on arrival, "2_bottom" shows the end of
 // the page (posts list, pagination, footer), "1_middle" is one screen scrolled
 // down from the top.
+//
+// "5_menu-open" shows the opened burger menu; it only runs where the burger is
+// visible (mobile), since larger viewports show the menu in every shot anyway.
 type Position = "0_top" | "1_middle" | "2_bottom";
 
 const PAGES: { name: string; path: string; positions: Position[] }[] = [
@@ -83,6 +86,18 @@ async function scrollTo(page: Page, position: Position): Promise<boolean> {
   );
 }
 
+// JPEG instead of toHaveScreenshot's PNG keeps the committed baselines small.
+// Animations stay enabled: the landing page's dimming is scroll-driven, so it
+// is deterministic for a given scroll position.
+function screenshot(page: Page): Promise<Buffer> {
+  return page.screenshot({
+    type: "jpeg",
+    quality: 70,
+    animations: "allow",
+    caret: "hide",
+  });
+}
+
 for (const { name, path, positions } of PAGES) {
   test(name, async ({ page }) => {
     const response = await page.goto(path);
@@ -90,17 +105,28 @@ for (const { name, path, positions } of PAGES) {
     await stabilize(page);
     for (const position of positions) {
       if (!(await scrollTo(page, position))) continue;
-      // JPEG instead of toHaveScreenshot's PNG keeps the committed baselines small.
-      // Animations stay enabled: the landing page's dimming is scroll-driven, so it
-      // is deterministic for a given scroll position.
-      const shot = await page.screenshot({
-        type: "jpeg",
-        quality: 70,
-        animations: "allow",
-        caret: "hide",
-      });
       // Soft assertion, so one mismatch still checks the remaining positions.
+      const shot = await screenshot(page);
       expect.soft(shot).toMatchSnapshot(`${name}-${position}.jpg`);
     }
   });
 }
+
+test("5_menu-open", async ({ page }) => {
+  await page.goto("/");
+  await stabilize(page);
+  const burger = page.getByRole("button", { name: "Menü öffnen" });
+  test.skip(!(await burger.isVisible()), "menu always shown on this viewport");
+  await burger.click();
+  // Wait for the slide-in and backdrop fade; only CSS transitions, since the
+  // scroll-driven dimming animation never finishes.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => animation instanceof CSSTransition)
+        .map((animation) => animation.finished),
+    ).then(() => undefined),
+  );
+  expect(await screenshot(page)).toMatchSnapshot("5_menu-open-0_top.jpg");
+});
