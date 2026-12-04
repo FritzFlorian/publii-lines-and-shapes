@@ -1,0 +1,42 @@
+version: 2
+
+# One monthly PR with every update across all ecosystems below.
+multi-ecosystem-groups:
+  all:
+    schedule:
+      interval: monthly
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    multi-ecosystem-group: all
+    patterns: ["*"]
+    cooldown:
+      default-days: 14
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
+
+  # Bumps the Dockerfile's node tag + digest; `pnpm check:pins` then asks for the
+  # matching devEngines bump in package.json.
+  - package-ecosystem: docker
+    directory: /.devcontainer
+    multi-ecosystem-group: all
+    patterns: ["*"]
+    cooldown:
+      default-days: 14
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
+
+  # Includes the catalog in pnpm-workspace.yaml.
+  - package-ecosystem: npm
+    directory: /
+    multi-ecosystem-group: all
+    patterns: ["*"]
+    cooldown:
+      # At least pnpm-workspace.yaml's minimumReleaseAge, else pnpm rejects the bump.
+      default-days: 14
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]

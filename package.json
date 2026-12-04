@@ -9,6 +9,7 @@
     "typecheck": "tsc",
     "format": "prettier . --check",
     "format:fix": "prettier . --write",
+    "check:pins": "node scripts/check-pins.ts",
     "reference": "node scripts/reference.ts",
     "preview": "node scripts/preview.ts --watch",
     "preview:once": "node scripts/preview.ts",
