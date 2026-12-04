@@ -1,6 +1,6 @@
 {
   "name": "lines-and-shapes",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Publii theme with fast-iteration preview loop",
@@ -9,7 +9,7 @@
     "typecheck": "tsc",
     "format": "prettier . --check",
     "format:fix": "prettier . --write",
-    "check:pins": "node scripts/check-pins.ts",
+    "check:versions": "node scripts/check-versions.ts",
     "reference": "node scripts/reference.ts",
     "preview": "node scripts/preview.ts --watch",
     "preview:once": "node scripts/preview.ts",

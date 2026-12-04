@@ -17,8 +17,6 @@ updates:
       - dependency-name: "*"
         update-types: [version-update:semver-major]
 
-  # Bumps the Dockerfile's node tag + digest; `pnpm check:pins` then asks for the
-  # matching devEngines bump in package.json.
   - package-ecosystem: docker
     directory: /.devcontainer
     multi-ecosystem-group: all

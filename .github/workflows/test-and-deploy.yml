@@ -1,4 +1,4 @@
-# Typecheck, format check and Playwright tests inside the dev container image, so
+# Version sync check, typecheck, format check and Playwright tests inside the dev container image, so
 # CI renders with the same pinned Publii, Chromium and system libraries as local
 # runs. The `test` job is the required status check for merging into main; on
 # pushes to main, `deploy` publishes the fixture site it rendered to GitHub Pages.
@@ -46,6 +46,9 @@ jobs:
 
       - name: Install
         run: $RUN pnpm install --frozen-lockfile
+
+      - name: Check versions
+        run: $RUN pnpm check:versions
 
       - name: Typecheck
         run: $RUN pnpm typecheck
