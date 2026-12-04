@@ -1,0 +1,92 @@
+# Typecheck, format check and Playwright tests inside the dev container image, so
+# CI renders with the same pinned Publii, Chromium and system libraries as local
+# runs. The `test` job is the required status check for merging into main; on
+# pushes to main, `deploy` publishes the fixture site it rendered to GitHub Pages.
+name: Test and deploy
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to the same PR cancels the older run; runs on main queue instead, so
+# a newer merge never cancels a deploy in progress.
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      # Repo mounted where devcontainer.json puts it; runs as the image's root, since
+      # the image's `node` user can't write the runner's checkout. The fixture's
+      # output is mounted out so the site rendered by the tests survives `--rm`
+      # and can be published to Pages without a second render.
+      RUN: >-
+        docker run --rm
+        -e CI -e LINES_AND_SHAPES_DEVCONTAINER=1
+        -v ${{ github.workspace }}:/workspace/mytheme
+        -v ${{ runner.temp }}/site:/workspace/Publii/sites/lines-and-shapes/output
+        -w /workspace/mytheme
+        mytheme-dev
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # No step needs authenticated git, so don't keep the token around after cloning.
+          persist-credentials: false
+
+      - name: Build dev container image
+        run: docker build -t mytheme-dev -f .devcontainer/Dockerfile .
+
+      - name: Install
+        run: $RUN pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: $RUN pnpm typecheck
+
+      - name: Format
+        run: $RUN pnpm format
+
+      - name: Test
+        run: $RUN pnpm test
+
+      - name: Upload Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/site
+
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 1
+
+  # Publishes the fixture site rendered by `test` to GitHub Pages. A separate job,
+  # so only this single official step gets the Pages and OIDC token permissions.
+  deploy:
+    needs: test
+    # Only pushes to main deploy. The workflow only runs on push for main, so the
+    # branch check is redundant, but it keeps the condition explicit here.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
