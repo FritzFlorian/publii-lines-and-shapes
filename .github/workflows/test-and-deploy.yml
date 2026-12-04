@@ -21,24 +21,25 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    env:
-      # Repo mounted where devcontainer.json puts it; runs as the image's root, since
-      # the image's `node` user can't write the runner's checkout. The fixture's
-      # output is mounted out so the site rendered by the tests survives `--rm`
-      # and can be published to Pages without a second render.
-      RUN: >-
-        docker run --rm
-        -e CI -e LINES_AND_SHAPES_DEVCONTAINER=1
-        -v ${{ github.workspace }}:/workspace/mytheme
-        -v ${{ runner.temp }}/site:/workspace/Publii/sites/lines-and-shapes/output
-        -w /workspace/mytheme
-        mytheme-dev
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # No step needs authenticated git, so don't keep the token around after cloning.
           persist-credentials: false
+
+      # Repo mounted where devcontainer.json puts it; runs as the image's root, since
+      # the image's `node` user can't write the runner's checkout. The fixture's
+      # output is mounted out so the site rendered by the tests survives `--rm`
+      # and can be published to Pages without a second render.
+      - name: Prepare container run command
+        run: >-
+          echo "RUN=docker run --rm
+          -e CI -e LINES_AND_SHAPES_DEVCONTAINER=1
+          -v $GITHUB_WORKSPACE:/workspace/mytheme
+          -v $RUNNER_TEMP/site:/workspace/Publii/sites/lines-and-shapes/output
+          -w /workspace/mytheme
+          mytheme-dev" >> "$GITHUB_ENV"
 
       - name: Build dev container image
         run: docker build -t mytheme-dev -f .devcontainer/Dockerfile .
