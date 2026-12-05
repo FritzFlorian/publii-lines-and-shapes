@@ -10,10 +10,10 @@ confirmModulesPurge: false
 verifyDepsBeforeRun: warn
 
 catalog:
-  typescript: 6.0.2
-  prettier: 3.8.3
-  playwright: 1.60.0
-  "@playwright/test": 1.60.0
-  "@types/node": 26.6.5
+  typescript: 6.0.3
+  prettier: 3.10.1
+  playwright: 1.65.1
+  "@playwright/test": 1.65.1
+  "@types/node": 26.6.6
   # Builds Publii on the host (scripts/host/setup.ts explains the pin).
-  npm: 11.19.1
+  npm: 11.21.3
