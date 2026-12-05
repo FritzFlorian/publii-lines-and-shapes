@@ -101,8 +101,8 @@ button {
 
   /* --- Detailed Content Sizes --- */
   /* Sidebar content sizes (title and menu entries) */
-  --title-size: 3rem;
-  --title-size-mobile: 2.25rem;
+  --title-size: 2rem;
+  --title-size-mobile: 1.75rem;
   --menu-size: 1.5rem;
   --menu-size-mobile: 1.1rem;
   --secondary-menu-size: 0.85rem;
@@ -361,10 +361,11 @@ body:has(#sidebar:popover-open) .topbar__burger span:nth-child(3) {
   @media (max-width: 700px) {
     font-size: var(--title-size-mobile);
   }
-  font-weight: 600;
   line-height: 1.1;
+  /* Long names wrap onto evenly long lines */
+  text-wrap: balance;
   text-decoration: none;
-} /* Title should be prominent, be a bit more space conserving on mobile */
+} /* Title as a calm caption below the logo, a bit more space conserving on mobile */
 
 /* Main menu, centered in side-bar */
 .sidebar__menu ul {
@@ -689,7 +690,6 @@ body:has(#sidebar:popover-open) .topbar__burger span:nth-child(3) {
   }
 }
 .gallery__item {
-  margin: 0;
   overflow: hidden;
 }
 /* Uniform 3:2 crops, so rows line up regardless of the photos' proportions */
