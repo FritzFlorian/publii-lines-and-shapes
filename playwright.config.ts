@@ -11,9 +11,7 @@ export default defineConfig({
   // run happens in the same pinned dev container.
   snapshotPathTemplate: "tests/baselines/{projectName}/{arg}{ext}",
   expect: {
-    // Tolerate up to 2% anti-aliasing/subpixel/JPEG-compression noise between
-    // otherwise-identical renders.
-    toMatchSnapshot: { maxDiffPixelRatio: 0.02 },
+    toMatchSnapshot: { maxDiffPixelRatio: 0.001 },
   },
   use: {
     baseURL: url,

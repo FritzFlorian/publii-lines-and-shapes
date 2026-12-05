@@ -78,6 +78,8 @@ button {
   /* --- Overall Layout Sizes --- */
   /* Fixed sidebar width on desktop */
   --sidebar-w: min(24rem, 35vw);
+  /* Max logo width in the sidebar, a bit less than half the sidebar width */
+  --sidebar-logo-w: 11rem;
   /* Topbar settings on mobile */
   --topbar-h: 4rem;
   --topbar-logo-h: 2.5rem;
@@ -348,8 +350,8 @@ body:has(#sidebar:popover-open) .topbar__burger span:nth-child(3) {
 }
 
 .sidebar__logo_wrapper {
-  width: min(95%, calc(var(--sidebar-w) - 4rem));
-} /* The logo is wrapped in a link wrapper */
+  width: min(90%, var(--sidebar-logo-w));
+} /* The logo is wrapped in a link wrapper, always leaving a small gap to the sidebar edges */
 .sidebar__logo_wrapper > img {
   width: 100%;
   height: auto;
