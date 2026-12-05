@@ -1,6 +1,6 @@
 {
   "name": "lines-and-shapes",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Florian Fritz",
   "renderer": {
     "createTagPages": false,
