@@ -4,13 +4,13 @@
             {{#featuredImage}}
                 {{#if url}}
                     <a class="card__media" href="{{../url}}">
-                        <img src="{{url}}" {{lazyload "lazy"}} width="{{width}}" height="{{height}}" alt="{{alt}}">
+                        <img src="{{url}}" {{responsiveImageAttributes 'featuredImage' srcset.card sizes.card}} {{lazyload "lazy"}} width="{{width}}" height="{{height}}" alt="{{alt}}">
                     </a>
                 {{/if}}
             {{/featuredImage}}
             <h3><a href="{{url}}">{{title}}</a></h3>
             <time class="card__date" datetime="{{date createdAt 'YYYY-MM-DD'}}">{{date createdAt}}</time>
-            <p>{{excerpt}}</p>
+            <p>{{{excerpt}}}</p>
         </li>
     {{else}}
         <li>No posts yet.</li>

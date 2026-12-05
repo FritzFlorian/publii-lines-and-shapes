@@ -67,6 +67,31 @@ button {
   font-weight: 400;
   font-style: normal;
 }
+/* Body text font: regular and bold, each upright and italic */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../font/SourceSerif4-Regular.ttf.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../font/SourceSerif4-It.ttf.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../font/SourceSerif4-Bold.ttf.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../font/SourceSerif4-BoldIt.ttf.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+}
 
 /* ============================================================================
  * Theme Variables - may partly be adjustable from Publii.
@@ -78,6 +103,8 @@ button {
   /* --- Overall Layout Sizes --- */
   /* Fixed sidebar width on desktop */
   --sidebar-w: min(24rem, 35vw);
+  /* Max logo width in the sidebar, a bit less than half the sidebar width */
+  --sidebar-logo-w: 11rem;
   /* Topbar settings on mobile */
   --topbar-h: 4rem;
   --topbar-logo-h: 2.5rem;
@@ -99,8 +126,8 @@ button {
 
   /* --- Detailed Content Sizes --- */
   /* Sidebar content sizes (title and menu entries) */
-  --title-size: 3rem;
-  --title-size-mobile: 2.25rem;
+  --title-size: 2rem;
+  --title-size-mobile: 1.75rem;
   --menu-size: 1.5rem;
   --menu-size-mobile: 1.1rem;
   --secondary-menu-size: 0.85rem;
@@ -130,10 +157,11 @@ button {
 body {
   background: var(--bg-sidebar);
   color: var(--text);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Source Serif 4", Georgia, serif;
   line-height: 1.6;
 }
 
+/* Cinzel (capitals only) for titles, navigation and small labels; Source Serif 4 for running text */
 h1,
 h2,
 h3,
@@ -144,8 +172,11 @@ h6,
 .sidebar__menu,
 .sidebar__secondary,
 .topbar__title,
-.site-footer,
-.card__date {
+.intro__more,
+.page-header__date,
+.card__date,
+.pagination,
+.site-footer {
   font-family: "Cinzel", Georgia, serif;
 }
 
@@ -348,8 +379,8 @@ body:has(#sidebar:popover-open) .topbar__burger span:nth-child(3) {
 }
 
 .sidebar__logo_wrapper {
-  width: min(95%, calc(var(--sidebar-w) - 4rem));
-} /* The logo is wrapped in a link wrapper */
+  width: min(90%, var(--sidebar-logo-w));
+} /* The logo is wrapped in a link wrapper, always leaving a small gap to the sidebar edges */
 .sidebar__logo_wrapper > img {
   width: 100%;
   height: auto;
@@ -359,10 +390,11 @@ body:has(#sidebar:popover-open) .topbar__burger span:nth-child(3) {
   @media (max-width: 700px) {
     font-size: var(--title-size-mobile);
   }
-  font-weight: 600;
   line-height: 1.1;
+  /* Long names wrap onto evenly long lines */
+  text-wrap: balance;
   text-decoration: none;
-} /* Title should be prominent, be a bit more space conserving on mobile */
+} /* Title as a calm caption below the logo, a bit more space conserving on mobile */
 
 /* Main menu, centered in side-bar */
 .sidebar__menu ul {
@@ -447,6 +479,15 @@ body:has(#sidebar:popover-open) .topbar__burger span:nth-child(3) {
     font-size: var(--intro-text-size-mobile);
   }
 }
+/* "Read more" link, styled as a quiet label rather than a plain browser link */
+.intro__more a {
+  letter-spacing: 0.05em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.intro__more a:hover {
+  color: var(--accent);
+}
 /* Positioned absolute ABOVE the content area, thus hiding parts of the image. */
 .intro__shape {
   position: absolute;
@@ -502,6 +543,11 @@ body:has(#sidebar:popover-open) .topbar__burger span:nth-child(3) {
   @media (max-width: 700px) {
     font-size: var(--intro-text-size-mobile);
   }
+}
+/* Post date, matching the date label on the post cards */
+.page-header__date {
+  z-index: 1;
+  color: var(--text-muted);
 }
 .page-header__shape {
   position: absolute;
@@ -650,19 +696,57 @@ body:has(#sidebar:popover-open) .topbar__burger span:nth-child(3) {
 .gallery-wrapper--full {
   margin: var(--gap) 0;
 }
+/* Column count is chosen per gallery in the editor (1-8, default 3) */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  grid-template-columns: repeat(var(--gallery-columns, 3), 1fr);
   gap: 2px;
+}
+.gallery[data-columns="1"] {
+  --gallery-columns: 1;
+}
+.gallery[data-columns="2"] {
+  --gallery-columns: 2;
+}
+.gallery[data-columns="3"] {
+  --gallery-columns: 3;
+}
+.gallery[data-columns="4"] {
+  --gallery-columns: 4;
+}
+.gallery[data-columns="5"] {
+  --gallery-columns: 5;
+}
+.gallery[data-columns="6"] {
+  --gallery-columns: 6;
+}
+.gallery[data-columns="7"] {
+  --gallery-columns: 7;
+}
+.gallery[data-columns="8"] {
+  --gallery-columns: 8;
+}
+/* At most two columns on mobile, keeping thumbnails a usable size */
+@media (max-width: 700px) {
+  .gallery:not([data-columns="1"]) {
+    --gallery-columns: 2;
+  }
 }
 .gallery__item {
   overflow: hidden;
 }
+/* Uniform 3:2 crops, so rows line up regardless of the photos' proportions */
 .gallery__item img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
+}
+.gallery__item figcaption {
+  margin-top: 0.25rem;
+  font-size: var(--secondary-menu-size);
+  color: var(--text-muted);
 }
 
 /* ============================================================================

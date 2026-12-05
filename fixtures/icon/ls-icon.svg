@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
+    @font-face {
+      font-family: "Cinzel";
+      src: url("./Cinzel-Regular.otf") format("opentype");
+    }
     text {
-      font-family: "Cinzel", Georgia, "Times New Roman", serif;
-      fill: #666666; /* --text-muted */
+      font-family: "Cinzel", monospace;
+      fill: #222222; /* --text */
       /* Only Cinzel Regular is available: a same-color stroke emboldens it. */
-      stroke: #666666;
+      stroke: #222222;
       stroke-width: 1;
       stroke-linejoin: round;
     }
@@ -13,6 +17,6 @@
   <text x="3" y="34" font-size="38">L</text>
   <!-- &, center -->
   <text x="32" y="41" font-size="22" text-anchor="middle">&amp;</text>
-  <!-- F, bottom right -->
-  <text x="61" y="62" font-size="38" text-anchor="end">F</text>
+  <!-- S, bottom right -->
+  <text x="61" y="62" font-size="38" text-anchor="end">S</text>
 </svg>

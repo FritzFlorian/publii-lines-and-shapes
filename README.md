@@ -4,7 +4,7 @@ A modern [Publii](https://getpublii.com/dev/) theme that puts content on the lan
 Only `theme/` ships; everything else supports development.
 If you use this theme, see [the third party notice](./theme/ThirdParty.md) for attribution.
 
-Live demo of the fixture site: https://fritzflorian.github.io/publii-lines-and-shapes (updated on every merge to `main`).
+Live demo of the site: https://fritzflorian.github.io/publii-lines-and-shapes.
 
 ![Landing page of the Lines and Shapes theme on desktop](./tests/baselines/desktop/0-home-0-top.jpg)
 

@@ -2,14 +2,14 @@
     <section class="intro landing-page-block"{{#if color}} style="--intro-bg: {{color}};"{{/if}}>
         {{#featuredImage}}
             {{#if url}}
-                <img class="intro__media" src="{{url}}" {{lazyload "lazy"}} width="{{width}}" height="{{height}}" alt="{{alt}}">
+                <img class="intro__media" src="{{url}}" {{responsiveImageAttributes 'featuredImage' srcset.hero sizes.hero}} {{lazyload "lazy"}} width="{{width}}" height="{{height}}" alt="{{alt}}">
             {{/if}}
         {{/featuredImage}}
         <div class="intro__body">
             {{> intro-shape shape=(defaultTo shape "wave")}}
             <h2><a href="{{url}}">{{title}}</a></h2>
             {{#if description}}<p>{{description}}</p>{{/if}}
-            <p><a href="{{url}}">{{@config.custom.textReadMore}}</a></p>
+            <p class="intro__more"><a href="{{url}}">{{@config.custom.textReadMore}}</a></p>
         </div>
     </section>
 {{/if}}
