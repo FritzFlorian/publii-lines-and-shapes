@@ -14,7 +14,7 @@
     "preview": "node scripts/preview.ts --watch",
     "preview:once": "node scripts/preview.ts",
     "test": "playwright test",
-    "test:update": "playwright test --update-snapshots",
+    "test:update": "playwright test --update-snapshots=all",
     "host:setup": "node scripts/host/setup.ts",
     "host:start": "node scripts/host/start.ts",
     "host:save": "node scripts/host/content.ts save",

@@ -9,7 +9,7 @@
             {{> intro-shape shape=(defaultTo shape "wave")}}
             <h2><a href="{{url}}">{{title}}</a></h2>
             {{#if description}}<p>{{description}}</p>{{/if}}
-            <p><a href="{{url}}">{{@config.custom.textReadMore}}</a></p>
+            <p class="intro__more"><a href="{{url}}">{{@config.custom.textReadMore}}</a></p>
         </div>
     </section>
 {{/if}}
