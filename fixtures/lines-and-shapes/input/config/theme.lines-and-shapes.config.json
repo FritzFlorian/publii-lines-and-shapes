@@ -4,7 +4,7 @@
         "tagsPostsPerPage": 6,
         "authorsPostsPerPage": 6,
         "excerptLength": 45,
-        "logo": "media/website/lf-icon.svg"
+        "logo": "media/website/lf-icon-640.png"
     },
     "customConfig": {
         "featuredItems": [
@@ -31,7 +31,7 @@
             }
         ],
         "postsHeaderImage": "media/website/cf3c204f10eadfc600.jpg",
-        "faviconUpload": "media/website/lf-icon-64.png",
+        "faviconUpload": "media/website/lf-icon-64-2.png",
         "faviconExtension": "image/png",
         "colorBg": "#ffffff",
         "colorBgSidebar": "#f2f1ed",

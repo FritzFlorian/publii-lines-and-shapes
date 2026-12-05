@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
+    @font-face {
+      font-family: "Cinzel";
+      src: url("./Cinzel-Regular.otf") format("opentype");
+    }
     text {
-      font-family: "Cinzel", Georgia, "Times New Roman", serif;
+      font-family: "Cinzel", monospace;
       fill: #666666; /* --text-muted */
       /* Only Cinzel Regular is available: a same-color stroke emboldens it. */
       stroke: #666666;
