@@ -652,19 +652,58 @@ body:has(#sidebar:popover-open) .topbar__burger span:nth-child(3) {
 .gallery-wrapper--full {
   margin: var(--gap) 0;
 }
+/* Column count is chosen per gallery in the editor (1-8, default 3) */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  grid-template-columns: repeat(var(--gallery-columns, 3), 1fr);
   gap: 2px;
 }
+.gallery[data-columns="1"] {
+  --gallery-columns: 1;
+}
+.gallery[data-columns="2"] {
+  --gallery-columns: 2;
+}
+.gallery[data-columns="3"] {
+  --gallery-columns: 3;
+}
+.gallery[data-columns="4"] {
+  --gallery-columns: 4;
+}
+.gallery[data-columns="5"] {
+  --gallery-columns: 5;
+}
+.gallery[data-columns="6"] {
+  --gallery-columns: 6;
+}
+.gallery[data-columns="7"] {
+  --gallery-columns: 7;
+}
+.gallery[data-columns="8"] {
+  --gallery-columns: 8;
+}
+/* At most two columns on mobile, keeping thumbnails a usable size */
+@media (max-width: 700px) {
+  .gallery:not([data-columns="1"]) {
+    --gallery-columns: 2;
+  }
+}
 .gallery__item {
+  margin: 0;
   overflow: hidden;
 }
+/* Uniform 3:2 crops, so rows line up regardless of the photos' proportions */
 .gallery__item img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
+}
+.gallery__item figcaption {
+  margin-top: 0.25rem;
+  font-size: var(--secondary-menu-size);
+  color: var(--text-muted);
 }
 
 /* ============================================================================

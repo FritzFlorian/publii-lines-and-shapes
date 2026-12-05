@@ -24,7 +24,40 @@
   },
   "files": {
     "assetsPath": "assets",
-    "partialsPath": "partials"
+    "partialsPath": "partials",
+    "responsiveImages": {
+      "contentImages": {
+        "sizes": "(max-width: 700px) 100vw, 1280px",
+        "dimensions": {
+          "sm": { "width": 480, "height": "auto" },
+          "md": { "width": 960, "height": "auto" },
+          "lg": { "width": 1280, "height": "auto" },
+          "xl": { "width": 1920, "height": "auto" }
+        }
+      },
+      "featuredImages": {
+        "sizes": {
+          "hero": "(max-width: 700px) 100vw, (max-width: 1097px) 65vw, calc(100vw - 24rem)",
+          "card": "(max-width: 700px) 100vw, 640px"
+        },
+        "dimensions": {
+          "sm": { "width": 640, "height": "auto", "group": "hero,card" },
+          "md": { "width": 960, "height": "auto", "group": "hero,card" },
+          "lg": { "width": 1280, "height": "auto", "group": "hero,card" },
+          "xl": { "width": 1920, "height": "auto", "group": "hero" },
+          "xxl": { "width": 2560, "height": "auto", "group": "hero" }
+        }
+      },
+      "galleryImages": {
+        "sizes": "",
+        "dimensions": {
+          "thumbnail": {
+            "width": 720,
+            "height": "auto"
+          }
+        }
+      }
+    }
   },
   "config": [
     {

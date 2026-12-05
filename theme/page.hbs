@@ -7,7 +7,7 @@
             <header class="page-header">
                 {{#featuredImage}}
                     {{#if url}}
-                        <img class="page-header__media" src="{{url}}" {{lazyload "eager"}} width="{{width}}" height="{{height}}" alt="{{alt}}">
+                        <img class="page-header__media" src="{{url}}" {{responsiveImageAttributes 'featuredImage' srcset.hero sizes.hero}} {{lazyload "eager"}} width="{{width}}" height="{{height}}" alt="{{alt}}">
                     {{/if}}
                 {{/featuredImage}}
                 <div class="page-header__body">

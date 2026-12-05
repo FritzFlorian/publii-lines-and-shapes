@@ -2,7 +2,7 @@
     <section class="intro landing-page-block"{{#if color}} style="--intro-bg: {{color}};"{{/if}}>
         {{#featuredImage}}
             {{#if url}}
-                <img class="intro__media" src="{{url}}" {{lazyload "lazy"}} width="{{width}}" height="{{height}}" alt="{{alt}}">
+                <img class="intro__media" src="{{url}}" {{responsiveImageAttributes 'featuredImage' srcset.hero sizes.hero}} {{lazyload "lazy"}} width="{{width}}" height="{{height}}" alt="{{alt}}">
             {{/if}}
         {{/featuredImage}}
         <div class="intro__body">
