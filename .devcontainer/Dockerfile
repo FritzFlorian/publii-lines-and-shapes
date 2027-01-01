@@ -1,7 +1,7 @@
 # Dev container: pnpm tooling, Publii's renderer and Playwright for previews and tests.
 # Publii is baked as a SIBLING of the workspace (/workspace/Publii), where
 # scripts/paths.ts expects it.
-FROM node:26.13.1-trixie@sha256:f8e5d4bb28fa55c74f1345166a082a10b7c68f22304350c1ce0d18358ae94996
+FROM node:26.15.0-trixie@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff
 
 # pnpm via the image's npm (Node ≥ 25 no longer ships corepack), at the version
 # pinned in package.json's packageManager; installed globally for all users.
